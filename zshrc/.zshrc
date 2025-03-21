@@ -29,6 +29,24 @@ auth() {
     gimme-aws-creds --mfa-code "$auth_code"
 }
 
+# get the kubernetes context
+autoload -U colors; colors
+source /opt/homebrew/etc/zsh-kubectl-prompt/kubectl.zsh
+RPROMPT='%{$fg[blue]%}($ZSH_KUBECTL_PROMPT)%{$reset_color%}'
+
+# load scripts
+source $ZSH/oh-my-zsh.sh
+source $(brew --prefix nvm)/nvm.sh
+source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+eval "$(zoxide init zsh)"
+
+# aliases
+alias ls="eza --icons=always"
+alias cd="z"
+alias cat="bat --no-pager --style='plain'"
+alias v="lvim"
+
 # ---- FZF -----
 
 # Set up fzf key bindings and fuzzy completion
@@ -81,22 +99,4 @@ _fzf_comprun() {
     *)            fzf --preview "$show_file_or_dir_preview" "$@" ;;
   esac
 }
-
-# get the kubernetes context
-autoload -U colors; colors
-source /opt/homebrew/etc/zsh-kubectl-prompt/kubectl.zsh
-RPROMPT='%{$fg[blue]%}($ZSH_KUBECTL_PROMPT)%{$reset_color%}'
-
-# load scripts
-source $ZSH/oh-my-zsh.sh
-source $(brew --prefix nvm)/nvm.sh
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-eval "$(zoxide init zsh)"
-
-# aliases
-alias ls="eza --icons=always"
-alias cd="z"
-alias cat="bat --no-pager --style='plain'"
-alias v="lvim"
 
