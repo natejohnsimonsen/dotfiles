@@ -1,32 +1,15 @@
 export ZSH="$HOME/.oh-my-zsh"
-export PATH=/Users/nate/.local/bin:$PATH
-export PATH=/opt/homebrew/opt/mysql-client/bin:$PATH
-export PATH=/opt/homebrew/bin:$PATH
-export PATH=$PATH:/usr/local/go/bin
-export GOPATH=$HOME/go
-export PATH=$PATH:$GOPATH/bin
+export PATH=/usr/local/go/bin:/opt/homebrew/bin:/Users/nate/.local/bin:$PATH
+export PATH=$PATH
 export CLICOLOR=1
 export XDG_CONFIG_HOME="$HOME/.config"
 
 plugins=(
   git
-  zsh-autosuggestions
-  zsh-syntax-highlighting
   direnv
 )
 
 ZSH_THEME="gozilla"
-
-source $ZSH/oh-my-zsh.sh
-source $(brew --prefix nvm)/nvm.sh
-source /Users/nate/.config/op/plugins.sh
-
-alias ls="eza --icons=always"
-alias cd="z"
-alias cat="bat --no-pager --style='plain'"
-alias v="lvim"
-
-eval "$(zoxide init zsh)"
 
 # Function to retrieve Okta auth code using 1Password CLI
 auth() {
@@ -45,9 +28,6 @@ auth() {
     # Pass the auth code directly to gimme-aws-creds
     gimme-aws-creds --mfa-code "$auth_code"
 }
-
-alias sx="tmux send-keys -t $(tmux display -p '#S') 'sessionx' Enter"
-bindkey '^O' sx
 
 # ---- FZF -----
 
@@ -102,11 +82,21 @@ _fzf_comprun() {
   esac
 }
 
-eval $(thefuck --alias)
-
-bindkey -v
-
 # get the kubernetes context
 autoload -U colors; colors
 source /opt/homebrew/etc/zsh-kubectl-prompt/kubectl.zsh
 RPROMPT='%{$fg[blue]%}($ZSH_KUBECTL_PROMPT)%{$reset_color%}'
+
+# load scripts
+source $ZSH/oh-my-zsh.sh
+source $(brew --prefix nvm)/nvm.sh
+source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+eval "$(zoxide init zsh)"
+
+# aliases
+alias ls="eza --icons=always"
+alias cd="z"
+alias cat="bat --no-pager --style='plain'"
+alias v="lvim"
+
