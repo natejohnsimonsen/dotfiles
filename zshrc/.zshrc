@@ -26,7 +26,7 @@ auth() {
     echo "Auth code retrieved successfully."
 
     # Pass the auth code directly to gimme-aws-creds
-    gimme-aws-creds --mfa-code "$auth_code"
+    echo 0 | gimme-aws-creds --mfa-code "$auth_code"
 }
 
 # get the kubernetes context
@@ -46,6 +46,9 @@ alias ls="eza --icons=always"
 alias cd="z"
 alias cat="bat --no-pager --style='plain'"
 alias v="lvim"
+alias tf="terraform"
+alias tp="telepresence"
+alias k="kubectl"
 
 # ---- FZF -----
 
