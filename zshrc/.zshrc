@@ -1,5 +1,5 @@
 export ZSH="$HOME/.oh-my-zsh"
-export PATH=/usr/local/go/bin:/opt/homebrew/bin:/Users/nate/.local/bin:$PATH
+export PATH=/Users/nate/Code/wbx-cli/bin:/usr/local/go/bin:/opt/homebrew/bin:/Users/nate/.local/bin:$PATH
 export PATH=$PATH
 export CLICOLOR=1
 export XDG_CONFIG_HOME="$HOME/.config"
@@ -28,11 +28,6 @@ auth() {
     # Pass the auth code directly to gimme-aws-creds
     echo 0 | gimme-aws-creds --mfa-code "$auth_code"
 }
-
-# get the kubernetes context
-autoload -U colors; colors
-source /opt/homebrew/etc/zsh-kubectl-prompt/kubectl.zsh
-RPROMPT='%{$fg[blue]%}($ZSH_KUBECTL_PROMPT)%{$reset_color%}'
 
 # load scripts
 source $ZSH/oh-my-zsh.sh
@@ -102,4 +97,9 @@ _fzf_comprun() {
     *)            fzf --preview "$show_file_or_dir_preview" "$@" ;;
   esac
 }
+
+# get the kubernetes context
+autoload -U colors; colors
+source /opt/homebrew/etc/zsh-kubectl-prompt/kubectl.zsh
+RPROMPT='%{$fg[magenta]%}($ZSH_KUBECTL_PROMPT)%{$reset_color%}'
 

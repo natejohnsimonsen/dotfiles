@@ -17,6 +17,10 @@ lvim.plugins = {
   },
 }
 
+vim.opt.expandtab = true
+vim.opt.shiftwidth = 2
+vim.opt.tabstop = 2
+vim.opt.softtabstop = 2
 vim.wo.relativenumber = true
 lvim.format_on_save.enabled = true
 lvim.colorscheme = "github_dark"
