@@ -20,3 +20,6 @@ size = 14
 import = [
   "~/.config/alacritty/themes/themes/github_dark.toml",
 ]
+
+[colors.cursor]
+cursor = "#efefef" # Color of the cursor itself
