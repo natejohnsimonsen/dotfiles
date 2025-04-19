@@ -11,5 +11,8 @@ Brave Browser
 Slack
 
 ```
-./install.sh
+mkdir ~/Code
+cd ~/Code
+git clone https://github.com/natejsimonsen/dotfiles.git
+~/Code/dotfiles/install.sh
 ```
