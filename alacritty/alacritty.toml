@@ -13,11 +13,6 @@ option_as_alt = "Both"
 normal.family = "MesloLGS Nerd Font Mono"
 size = 14
 
-[general]
-import = [
-  "~/.config/alacritty/themes/themes/github_dark.toml",
-]
-
 [colors.primary]
 background = '#000000'
 foreground = '#d1d5da'
