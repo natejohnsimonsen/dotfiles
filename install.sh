@@ -22,6 +22,7 @@ brew install fzf
 brew install bat
 brew install terraform
 brew install kubectl
+brew install docker
 brew install telepresenceio/telepresence/telepresence-oss
 curl https://sh.rustup.rs -sSf | sh
 LV_BRANCH='release-1.4/neovim-0.9' bash <(curl -s https://raw.githubusercontent.com/LunarVim/LunarVim/release-1.4/neovim-0.9/utils/installer/install.sh)
