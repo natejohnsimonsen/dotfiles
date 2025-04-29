@@ -45,6 +45,7 @@ alias tf="terraform"
 alias tp="telepresence"
 alias k="kubectl"
 alias sd="osascript -e 'tell app \"System Events\" to shut down'"
+alias worknote="lvim $HOME/Code/notes/work/$(date +"%Y-%m-%d").md"
 
 # ---- FZF -----
 
@@ -103,4 +104,3 @@ _fzf_comprun() {
 autoload -U colors; colors
 source /opt/homebrew/etc/zsh-kubectl-prompt/kubectl.zsh
 RPROMPT='%{$fg[magenta]%}($ZSH_KUBECTL_PROMPT)%{$reset_color%}'
-
