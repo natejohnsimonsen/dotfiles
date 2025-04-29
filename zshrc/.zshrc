@@ -1,5 +1,5 @@
 export ZSH="$HOME/.oh-my-zsh"
-export PATH=/Users/nate/Code/wbx-cli/bin:/usr/local/go/bin:/opt/homebrew/bin:/Users/nate/.local/bin:$PATH
+export PATH=/usr/local/go/bin:/opt/homebrew/bin:/Users/nate/.local/bin:$PATH
 export PATH=$PATH
 export CLICOLOR=1
 export XDG_CONFIG_HOME="$HOME/.config"
@@ -44,6 +44,7 @@ alias v="lvim"
 alias tf="terraform"
 alias tp="telepresence"
 alias k="kubectl"
+alias sd="osascript -e 'tell app \"System Events\" to shut down'"
 
 # ---- FZF -----
 
