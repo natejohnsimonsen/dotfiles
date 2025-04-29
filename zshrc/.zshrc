@@ -29,6 +29,42 @@ auth() {
     echo 0 | gimme-aws-creds --mfa-code "$auth_code"
 }
 
+worknote() {
+  local worknote_path="$HOME/Code/notes/work"
+  local curr_date=$(date +"%Y-%m-%d")
+  local target_file="$worknote_path/$curr_date.md"
+  
+  # Check if directory exists
+  if [ ! -d "$worknote_path" ]; then
+    echo "Error: Work notes directory does not exist: $worknote_path"
+    return 1
+  fi
+  
+  # Check if template exists
+  if [ ! -f "$worknote_path/template.md" ]; then
+    echo "Error: Template file does not exist: $worknote_path/template.md"
+    return 1
+  fi
+  
+  # Check if the file already exists
+  if [ ! -f "$target_file" ]; then
+    # File doesn't exist, copy the template
+    cp "$worknote_path/template.md" "$target_file"
+    echo "Created new work note from template for $curr_date"
+  else
+    echo "Work note for $curr_date already exists, opening existing file"
+  fi
+  
+  # Check if lvim exists
+  if ! command -v lvim &> /dev/null; then
+    echo "Error: lvim is not installed or not in PATH"
+    return 1
+  fi
+  
+  # Open the file with lvim regardless
+  lvim "$target_file"
+}
+
 # load scripts
 source $ZSH/oh-my-zsh.sh
 source $(brew --prefix nvm)/nvm.sh
@@ -45,7 +81,6 @@ alias tf="terraform"
 alias tp="telepresence"
 alias k="kubectl"
 alias sd="osascript -e 'tell app \"System Events\" to shut down'"
-alias worknote="lvim $HOME/Code/notes/work/$(date +"%Y-%m-%d").md"
 
 # ---- FZF -----
 
