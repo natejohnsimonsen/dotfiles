@@ -29,6 +29,27 @@ auth() {
     echo 0 | gimme-aws-creds --mfa-code "$auth_code"
 }
 
+bundlenotes() {
+  notes_dir="$HOME/Code/notes/work"
+  output_zip="$HOME/Downloads/work-notes.zip"
+
+  # Add files modified in the last 7 days
+  find "$notes_dir" -type f -mtime -7 -print0 | while IFS= read -r -d $'\0' file; do
+    zip -j "$output_zip" "$file"
+  done
+
+  # Add the prompt.txt file if it exists in the notes directory
+  if [[ -f "$notes_dir/prompt.txt" ]]; then
+    zip -j "$output_zip" "$notes_dir/prompt.txt"
+  fi
+
+  # Go to downloads, unzip, and clean up
+  cd "$HOME/Downloads"
+  unzip "./work-notes.zip"
+  rm "work-notes.zip"
+  cd -
+}
+
 worknote() {
   local worknote_path="$HOME/Code/notes/work"
   local curr_date=$(date +"%Y-%m-%d")
