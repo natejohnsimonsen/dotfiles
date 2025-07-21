@@ -58,12 +58,12 @@ alt-shift-7 = 'move-node-to-workspace 7'
 alt-shift-8 = 'move-node-to-workspace 8'
 alt-shift-9 = 'move-node-to-workspace 9'
 alt-f = 'fullscreen'
+alt-shift-f = 'layout floating tiling'
 alt-s = 'mode service'
 
 [mode.service.binding]
 esc = ['reload-config', 'mode main']
 r = ['flatten-workspace-tree', 'mode main']
-f = ['layout floating tiling', 'mode main']
 backspace = ['close-all-windows-but-current', 'mode main']
 shift-h = ['join-with left', 'mode main']
 shift-j = ['join-with down', 'mode main']
