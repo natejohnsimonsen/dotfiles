@@ -1,5 +1,5 @@
 export ZSH="$HOME/.oh-my-zsh"
-export PATH=/usr/local/go/bin:/opt/homebrew/bin:/Users/nate/.local/bin:$PATH
+export PATH=/Users/nate/go/bin/:/usr/local/go/bin:/opt/homebrew/bin:/Users/nate/.local/bin:$PATH:/usr/local/bin/nvim-macos-arm64/bin
 export XDG_CONFIG_HOME="$HOME/.config"
 
 plugins=(
@@ -29,4 +29,3 @@ autoload -U colors; colors
 # put kubectx in right side of screen
 source /opt/homebrew/etc/zsh-kubectl-prompt/kubectl.zsh
 RPROMPT='%{$fg[magenta]%}($ZSH_KUBECTL_PROMPT)%{$reset_color%}'
-
