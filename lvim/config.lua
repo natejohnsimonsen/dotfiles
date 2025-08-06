@@ -14,18 +14,8 @@ lvim.plugins = {
   {
     'projekt0n/github-nvim-theme',
     name = 'github-theme'
-  },
+  }
 }
-
-vim.opt.expandtab = true
-vim.opt.shiftwidth = 2
-vim.opt.tabstop = 2
-vim.opt.softtabstop = 2
-vim.wo.relativenumber = true
-lvim.format_on_save.enabled = true
-lvim.colorscheme = "github_dark"
-vim.opt.clipboard = ""
-vim.opt.mouse = ""
 
 -- for a transparent bg
 lvim.transparent_window = true
@@ -45,7 +35,6 @@ lvim.builtin.telescope.defaults = {
   shorten_path = false,
 }
 
--- setup helm
 local lspconfig = require('lspconfig')
 lspconfig.helm_ls.setup {
   settings = {
@@ -58,3 +47,13 @@ lspconfig.helm_ls.setup {
   }
 }
 lspconfig.yamlls.setup {}
+
+vim.wo.relativenumber = true
+lvim.format_on_save.enabled = true
+lvim.colorscheme = "github_dark"
+vim.opt.clipboard = ""
+vim.opt.mouse = ""
+
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.expandtab = true
