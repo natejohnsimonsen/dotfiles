@@ -24,9 +24,12 @@ PATH = '/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}'
 
 
 [mode.main.binding]
-
-alt-shift-p = 'move-workspace-to-monitor prev'
-alt-shift-n = 'move-workspace-to-monitor next'
+alt-shift-a = '''exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://gemini.google.com"'''
+alt-shift-g = '''exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://github.com"'''
+alt-shift-t = '''exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://webconnex.atlassian.net/jira/software/c/projects/OPS/boards/115"'''
+alt-shift-d = '''exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --url="https://app.datadoghq.com/apm/home"'''
+alt-shift-m = '''exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --app="https://open.spotify.com"'''
+alt-shift-s = 'exec-and-forget screencapture -i -c'
 alt-slash = 'layout tiles horizontal vertical'
 alt-comma = 'layout accordion horizontal vertical'
 alt-h = 'focus left'
@@ -60,6 +63,7 @@ alt-shift-9 = 'move-node-to-workspace 9'
 alt-f = 'fullscreen'
 alt-shift-f = 'layout floating tiling'
 alt-s = 'mode service'
+alt-w = 'exec-and-forget current_workspace="$(aerospace list-workspaces --focused)"; aerospace close; aerospace workspace "$current_workspace"'
 
 [mode.service.binding]
 esc = ['reload-config', 'mode main']
@@ -69,4 +73,3 @@ shift-h = ['join-with left', 'mode main']
 shift-j = ['join-with down', 'mode main']
 shift-k = ['join-with up', 'mode main']
 shift-l = ['join-with right', 'mode main']
-
