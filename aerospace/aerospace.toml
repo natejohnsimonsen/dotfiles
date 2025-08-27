@@ -24,11 +24,10 @@ PATH = '/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}'
 
 
 [mode.main.binding]
-alt-shift-a = '''exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://gemini.google.com"'''
-alt-shift-t = '''exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://gemini.google.com"'''
-alt-shift-g = '''exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://github.com"'''
-alt-shift-d = '''exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://webconnex.atlassian.net/jira/software/c/projects/OPS/boards/115"'''
-alt-shift-m = '''exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --app="https://open.spotify.com"'''
+alt-a = 'exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://gemini.google.com"'
+alt-g = 'exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://messages.google.com/web/conversations"'
+alt-t = 'exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://webconnex.atlassian.net/jira/software/c/projects/OPS/boards/115"'
+alt-m = 'exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --app="https://open.spotify.com"'
 alt-shift-s = 'exec-and-forget screencapture -i -c'
 alt-shift-h = 'move left'
 alt-shift-j = 'move down'
