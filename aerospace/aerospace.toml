@@ -25,6 +25,8 @@ PATH = '/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}'
 
 [mode.main.binding]
 alt-a = 'exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://gemini.google.com"'
+alt-c = 'exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://calendar.google.com"'
+alt-e = 'exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://gmail.com"'
 alt-g = 'exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://messages.google.com/web/conversations"'
 alt-t = 'exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --kiosk --app="https://webconnex.atlassian.net/jira/software/c/projects/OPS/boards/115"'
 alt-m = 'exec-and-forget /Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser --app="https://open.spotify.com"'
