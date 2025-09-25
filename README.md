@@ -1,6 +1,7 @@
 # Installs / Configures:
+
 - Common dev dependencies (git, nvm, etc)
-- Editor (LunarVim / Cursor)
+- Editor (AstroVim)
 - Window Manager (Aerospace)
 - K9S
 - Brave Browser

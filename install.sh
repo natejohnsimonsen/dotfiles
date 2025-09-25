@@ -1,3 +1,5 @@
+mkdir ~/Code
+cd ~/Code
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 brew install k9s
@@ -23,3 +25,4 @@ brew install terraform
 brew install kubectl
 brew install docker
 stow .
+git clone https://github.com/natejsimonsen/dotfiles.git
