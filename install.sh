@@ -25,5 +25,6 @@ brew install bat
 brew install terraform
 brew install kubectl
 brew install docker
+brew install zsh-autosuggestions
 stow .
 git clone https://github.com/natejsimonsen/dotfiles.git
