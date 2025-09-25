@@ -1,3 +1,4 @@
+echo 'export ZDOTDIR="$HOME/.config/zshrc"' >~/.zprofile
 mkdir ~/Code
 cd ~/Code
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
