@@ -7,12 +7,12 @@ plugins=(
   git
   direnv
   zsh-autosuggestions
-  zsh-syntax-highlighting
 )
 
 # pretty
 ZSH_THEME="gozilla"
 autoload -U colors; colors
+source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # load scripts
 source $ZSH/oh-my-zsh.sh
@@ -25,10 +25,6 @@ alias cat="bat --no-pager --style='plain'"
 
 # fzf config
 source ~/.config/zshrc/.fzf.sh
-
-# put kubectx in right side of screen
-source /opt/homebrew/etc/zsh-kubectl-prompt/kubectl.zsh
-RPROMPT='%{$fg[magenta]%}($ZSH_KUBECTL_PROMPT)%{$reset_color%}'
 
 function load_nvm() {
   export NVM_DIR="$HOME/.config/nvm"
