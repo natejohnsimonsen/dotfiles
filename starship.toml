@@ -1,5 +1,3 @@
-add_newline = false
-
 right_format = """$kubernetes"""
 format = "$directory$git_branch$character"
 

@@ -14,11 +14,16 @@ ZSH_THEME="gozilla"
 autoload -U colors; colors
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
+# auto start
+if ! tmux ls &> /dev/null; then
+  $XDG_CONFIG_HOME/tmux/session-starter.sh
+fi
+
 # aliases
 alias ls="eza --icons=always"
 alias cd="z"
 alias cat="bat --no-pager --style='plain'"
-#
+
 # fzf config
 source ~/.config/zshrc/.fzf.sh
 
