@@ -1,0 +1,12 @@
+add_newline = false
+
+right_format = """$kubernetes"""
+format = "$directory$git_branch$character"
+
+[kubernetes]
+disabled = false
+style = 'purple italic'
+format = "[$symbol$context]($style)"
+
+[git_branch]
+format = '$symbol[$branch(:$remote_branch)]($style) '

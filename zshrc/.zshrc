@@ -14,15 +14,11 @@ ZSH_THEME="gozilla"
 autoload -U colors; colors
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-# load scripts
-source $ZSH/oh-my-zsh.sh
-eval "$(zoxide init zsh)"
-
 # aliases
 alias ls="eza --icons=always"
 alias cd="z"
 alias cat="bat --no-pager --style='plain'"
-
+#
 # fzf config
 source ~/.config/zshrc/.fzf.sh
 
@@ -30,3 +26,6 @@ function load_nvm() {
   export NVM_DIR="$HOME/.config/nvm"
   [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 }
+
+eval "$(zoxide init zsh)"
+eval "$(starship init zsh)"
