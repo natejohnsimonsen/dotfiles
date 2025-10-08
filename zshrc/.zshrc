@@ -3,15 +3,10 @@ export ZSH="$HOME/.oh-my-zsh"
 export PATH=/Users/nate/go/bin/:/usr/local/go/bin:/opt/homebrew/bin:/Users/nate/.local/bin:$PATH
 export XDG_CONFIG_HOME="$HOME/.config"
 
-plugins=(
-  git
-  direnv
-  zsh-autosuggestions
-)
-
 # pretty
 ZSH_THEME="gozilla"
 autoload -U colors; colors
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # auto start
@@ -34,3 +29,4 @@ function load_nvm() {
 
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
+eval "$(direnv hook zsh)"
