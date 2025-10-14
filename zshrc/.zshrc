@@ -14,6 +14,10 @@ if ! tmux ls &> /dev/null; then
   $XDG_CONFIG_HOME/tmux/session-starter.sh
 fi
 
+function set-profile() {
+  export AWS_PROFILE=$(aws configure list-profiles | grep "okta-admin-user" | fzf)
+}
+
 # aliases
 alias ls="eza --icons=always"
 alias cd="z"
