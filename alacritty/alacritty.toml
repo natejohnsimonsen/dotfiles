@@ -11,7 +11,7 @@ padding = { x = 10, y = 10 }
 dynamic_padding = false
 resize_increments = false
 decorations  = "Buttonless"
-opacity = 0.96
+opacity = 0.98
 option_as_alt = "Both"
 
 [font]
