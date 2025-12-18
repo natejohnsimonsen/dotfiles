@@ -28,6 +28,9 @@ PATH = '/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}'
 
 
 [mode.main.binding]
+alt-shift-n = 'move-workspace-to-monitor next' 
+alt-shift-p = 'move-workspace-to-monitor prev'
+
 alt-a='exec-and-forget /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --kiosk --app="https://gemini.google.com"'
 alt-g='exec-and-forget /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --kiosk --app="https://messages.google.com/web/conversations"'
 alt-t='exec-and-forget /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --kiosk --app="https://webconnex.atlassian.net/jira/software/c/projects/OPS/boards/115"'

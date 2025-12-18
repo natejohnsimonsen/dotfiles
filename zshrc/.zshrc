@@ -9,27 +9,27 @@ autoload -U colors; colors
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-# auto start
+# tmux auto start
 if ! tmux ls &> /dev/null; then
   $XDG_CONFIG_HOME/tmux/session-starter.sh
 fi
 
-function set-profile() {
-  export AWS_PROFILE=$(aws configure list-profiles | grep "okta-admin-user" | fzf)
-}
+# use us-west-2 by default
+export AWS_REGION=us-west-2
 
 # aliases
 alias ls="eza --icons=always"
 alias cd="z"
 alias cat="bat --no-pager --style='plain'"
 
+# options
+setopt inc_append_history
+setopt hist_ignore_dups
+setopt hist_ignore_space
+setopt share_history
+
 # fzf config
 source ~/.config/zshrc/.fzf.sh
-
-function load_nvm() {
-  export NVM_DIR="$HOME/.config/nvm"
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-}
 
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
