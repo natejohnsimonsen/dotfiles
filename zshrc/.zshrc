@@ -9,11 +9,6 @@ autoload -U colors; colors
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-# tmux auto start
-if ! tmux ls &> /dev/null; then
-  $XDG_CONFIG_HOME/tmux/session-starter.sh
-fi
-
 # use us-west-2 by default
 export AWS_REGION=us-west-2
 
