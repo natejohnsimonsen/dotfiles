@@ -1,10 +1,21 @@
 eval "$(fzf --zsh)"
-fg="#CBE0F0"          
-bg=""
-bg_highlight="#44475A"
-purple="#BD93F9"
-blue="#8BE9FD"
-cyan="#2CF9ED"
+
+# dark mode
+# fg="#CBE0F0"
+# bg=""
+# bg_highlight="#44475A"
+# purple="#BD93F9"
+# blue="#8BE9FD"
+# cyan="#2CF9ED"
+
+# catppuccin-latte
+fg="#4C4F69"
+bg="#EFF1F5"
+bg_highlight="#CCD0DA"
+purple="#8839EF"
+blue="#1E66F5"
+cyan="#179299"
+
 export FZF_DEFAULT_OPTS="--color=fg:${fg},bg:${bg},hl:${purple},fg+:${fg},bg+:${bg_highlight},hl+:${purple},info:${blue},prompt:${cyan},pointer:${cyan},marker:${cyan},spinner:${cyan},header:${cyan}"
 export FZF_DEFAULT_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git"
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
