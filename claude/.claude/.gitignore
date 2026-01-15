@@ -1,0 +1,18 @@
+# Claude Code data and cache files - do not commit
+cache/
+debug/
+file-history/
+history.jsonl
+paste-cache/
+plans/
+plugins/
+projects/
+session-env/
+shell-snapshots/
+stats-cache.json
+statsig/
+telemetry/
+todos/
+
+# Contains secrets (API tokens, etc)
+.mcp.json

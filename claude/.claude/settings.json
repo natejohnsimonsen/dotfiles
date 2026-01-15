@@ -1,0 +1,70 @@
+{
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "idle_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "osascript -e 'display notification \"Claude needs your input\" with title \"Claude Code\"'"
+          }
+        ]
+      },
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "osascript -e 'display notification \"Waiting for permission\" with title \"Claude Code\"'"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "osascript -e 'display notification \"Task complete\" with title \"Claude Code\"'"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Search",
+      "Read",
+      "WebSearch",
+      "Fetch",
+      "Bash(ls:*)",
+      "Bash(wbx-cli:*)",
+      "Bash(yq:*)",
+      "Bash(kubectl get:*)",
+      "Bash(kubectl logs:*)",
+      "Bash(kubectl describe:*)",
+      "Bash(docker inspect:*)",
+      "Bash(tilt:*)",
+      "Bash(cut:*)",
+      "Bash(awk:*)",
+      "Bash(sed:*)",
+      "Bash(grep:*)",
+      "Bash(egrep:*)",
+      "Bash(jq:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(sort:*)",
+      "Bash(uniq:*)",
+      "Bash(wc:*)",
+      "Bash(find:*)",
+      "Bash(du:*)",
+      "Bash(df:*)",
+      "Bash(printenv:*)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "input=$(cat); current_dir=$(echo \"$input\" | jq -r '.workspace.current_dir'); project_dir=$(echo \"$input\" | jq -r '.workspace.project_dir'); model=$(echo \"$input\" | jq -r '.model.display_name'); if [ \"$current_dir\" = \"$project_dir\" ]; then dir_display=$(basename \"$current_dir\"); else rel_path=$(echo \"$current_dir\" | sed \"s|^$project_dir/||\"); if [ ${#rel_path} -gt 30 ]; then dir_display=\"$(basename \"$project_dir\")/...$(echo \"$rel_path\" | rev | cut -c1-20 | rev)\"; else dir_display=\"$(basename \"$project_dir\")/$rel_path\"; fi; fi; git_info=\"\"; if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then branch=$(git branch --show-current 2>/dev/null || echo 'detached'); if [ -n \"$branch\" ]; then git_info=\" $branch\"; fi; fi; printf \"%s%s \" \"$dir_display\" \"$git_info\""
+  }
+}
