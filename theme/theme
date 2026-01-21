@@ -1,0 +1,32 @@
+#!/bin/bash
+
+if [[ -z $1 ]] ; then
+  echo "Nope, not allowed"
+  exit 1
+fi
+
+mode=$1
+
+config_dir="$HOME/Code/dotfiles/"
+
+function change() {
+  val=$(yq ".$mode.$1" "$config_dir/theme/theme.yaml")
+  sed -i '' -E "s/$1.*\"(.*)\"/$1 = \"$val\"/g" "$config_dir/alacritty/theme.toml"
+}
+
+change background 
+change foreground
+change black
+change red
+change green
+change yellow
+change blue
+change magenta
+change cyan
+change white
+
+if [[ $mode == "light" ]] ; then
+  sed -i '' -E 's/catppuccin-macchiato/catppuccin-latte/g' "$config_dir/nvim/lua/plugins/astroui.lua"
+elif [[ $mode == "dark" ]] ; then
+  sed -i '' -E 's/catppuccin-latte/catppuccin-macchiato/g' "$config_dir/nvim/lua/plugins/astroui.lua"
+fi
