@@ -6,7 +6,8 @@ k9s:
   readOnly: false
   noExitOnCtrlC: false
   ui:
-    skin: transparent
+    # skin: transparent
+    skin: catppuccin-latte
     enableMouse: false
     headless: false
     logoless: true
