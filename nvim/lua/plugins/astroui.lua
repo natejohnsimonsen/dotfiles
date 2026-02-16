@@ -3,7 +3,7 @@ return {
   "AstroNvim/astroui",
   ---@type AstroUIOpts
   opts = {
-    colorscheme = "catppuccin-macchiato",
+    colorscheme = "catppuccin-latte",
     icons = {
       LSPLoading1 = "⠋",
       LSPLoading2 = "⠙",
