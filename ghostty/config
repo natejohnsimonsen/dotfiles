@@ -1,0 +1,66 @@
+# Theme
+theme = light:Catppuccin Latte,dark:Catppuccin Mocha
+
+# Font
+font-family = CaskaydiaCove Nerd Font
+font-size = 14
+font-thicken = true
+adjust-cell-height = 2
+
+# Window
+macos-titlebar-style = hidden
+window-padding-x = 8
+window-padding-y = 6
+window-padding-balance = true
+confirm-close-surface = false
+window-new-tab-position = end
+
+# Cursor and Mouse
+cursor-style = block
+cursor-style-blink = false
+mouse-hide-while-typing = true
+focus-follows-mouse = true
+
+# Clipboard
+copy-on-select = true
+clipboard-trim-trailing-spaces = true
+clipboard-paste-protection = true
+
+# Shell Integration
+shell-integration = zsh
+shell-integration-features = cursor,sudo,title
+
+# Quick Terminal
+keybind = global:ctrl+grave_accent=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-screen = mouse
+quick-terminal-animation-duration = 0.1
+quick-terminal-autohide = true
+
+# Vim-Inspired Split Navigation
+keybind = super+h=goto_split:left
+keybind = super+j=goto_split:bottom
+keybind = super+k=goto_split:top
+keybind = super+l=goto_split:right
+
+# Split Creation and Management
+keybind = ctrl+shift+d=new_split:right
+keybind = ctrl+shift+e=new_split:down
+keybind = ctrl+shift+z=toggle_split_zoom
+keybind = super+ctrl+equal=equalize_splits
+
+# Split Resizing
+keybind = super+ctrl+h=resize_split:left,20
+keybind = super+ctrl+j=resize_split:down,20
+keybind = super+ctrl+k=resize_split:up,20
+keybind = super+ctrl+l=resize_split:right,20
+
+# Scrollback
+keybind = ctrl+shift+u=scroll_page_fractional:-0.5
+keybind = ctrl+shift+f=scroll_page_fractional:0.5
+keybind = ctrl+shift+g=scroll_to_top
+keybind = ctrl+shift+shift+g=scroll_to_bottom
+
+# Prompt Jumping
+keybind = ctrl+shift+p=jump_to_prompt:-1
+keybind = ctrl+shift+n=jump_to_prompt:1
